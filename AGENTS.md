@@ -42,3 +42,14 @@ Each package compiles with `tsc` to `dist/`.
 - Tests live next to source: `src/Foo.test.ts`
 - Coverage thresholds: 80% (lines, functions, branches, statements)
 - Conventional Commits with scope: `feat(cli): add language choice`, `fix(core): handle edge case`
+
+## Code Review Rules
+
+- An import against the dependency flow above, such as `core` importing from
+  `units`.
+- A change to what player code can call (abilities, the warrior's API) that
+  breaks existing towers or players' solutions without a `!` breaking-change
+  commit.
+- New logic without tests next to it, or a drop below the 80% coverage
+  thresholds.
+- A relative import without its `.js` extension.
