@@ -31,7 +31,7 @@ Have you made a tower? [Add it][add-community-tower] to the list!
 
 ## Making Towers
 
-Follow this [guide](maker/introduction.md).
+Follow this [guide](../maker/introduction.md).
 
 [warriorjs-tower-the-narrow-path]:
   https://github.com/olistic/warriorjs/tree/master/towers/the-narrow-path
