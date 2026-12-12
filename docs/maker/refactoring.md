@@ -290,10 +290,17 @@ const iceCrystalSwordAttack = attackCreator({
 > with the parameters we passed to the creator.
 
 To end with the refactor, let's get rid of all those magic strings representing
-directions. There's an official package called
-[`@warriorjs/geography`](https://github.com/olistic/warriorjs/tree/master/libs/warriorjs-geography)
-that exposes a bunch of constants and methods related to directioning. Let's use
-it:
+directions. This CommonJS example uses the
+[`@warriorjs/geography` package](https://www.npmjs.com/package/@warriorjs/geography/v/0.4.0)
+listed in the publishing guide. Install it in your tower directory before
+running the example:
+
+```sh
+npm install @warriorjs/geography@^0.4.0
+```
+
+If you're working in the current WarriorJS monorepo, the direction constants
+live in [`@warriorjs/spatial`](https://github.com/olistic/warriorjs/tree/master/libs/spatial).
 
 ```js
 const {
