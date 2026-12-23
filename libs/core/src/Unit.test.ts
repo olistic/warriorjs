@@ -197,6 +197,34 @@ describe('Unit', () => {
     expect(walk.perform).toHaveBeenCalledWith('backward');
   });
 
+  test("doesn't perform action when an effect kills the unit", () => {
+    const walk = { perform: vi.fn() };
+    unit.addAbility('walk', walk as any);
+    unit.addEffect('poisoned', { passTurn: () => unit.takeDamage(unit.health) } as any);
+    unit.turn = { action: ['walk', []] };
+    unit.performTurn();
+    expect(unit.isAlive()).toBe(false);
+    expect(walk.perform).not.toHaveBeenCalled();
+  });
+
+  test("doesn't pass turn on remaining effects when an effect kills the unit", () => {
+    const ticking = { passTurn: vi.fn() };
+    unit.addEffect('poisoned', { passTurn: () => unit.takeDamage(unit.health) } as any);
+    unit.addEffect('ticking', ticking as any);
+    unit.turn = { action: null };
+    unit.performTurn();
+    expect(ticking.passTurn).not.toHaveBeenCalled();
+  });
+
+  test('performs action when an effect damages the unit without killing it', () => {
+    const walk = { perform: vi.fn() };
+    unit.addAbility('walk', walk as any);
+    unit.addEffect('poisoned', { passTurn: () => unit.takeDamage(1) } as any);
+    unit.turn = { action: ['walk', []] };
+    unit.performTurn();
+    expect(walk.perform).toHaveBeenCalledTimes(1);
+  });
+
   test("doesn't throw when calling performTurn when there is no action", () => {
     unit.turn = { action: null };
     unit.performTurn();
