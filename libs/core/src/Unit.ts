@@ -83,12 +83,20 @@ class Unit {
   }
 
   performTurn(): void {
-    if (this.isAlive()) {
-      this.effects.forEach((effect) => effect.passTurn());
-      if (this.turn?.action && !this.isBound()) {
-        const [name, args] = this.turn.action;
-        this.abilities.get(name)?.perform(...args);
+    if (!this.isAlive()) {
+      return;
+    }
+
+    for (const effect of this.effects.values()) {
+      effect.passTurn();
+      if (!this.isAlive()) {
+        return;
       }
+    }
+
+    if (this.turn?.action && !this.isBound()) {
+      const [name, args] = this.turn.action;
+      this.abilities.get(name)?.perform(...args);
     }
   }
 
